@@ -68,6 +68,10 @@ class Player(pygame.sprite.Sprite):
             self.rect.x = max(0, self.rect.x - PLAYER_SPEED)
         if keys[pygame.K_RIGHT]:
             self.rect.x = min(WIDTH - self.rect.width, self.rect.x + PLAYER_SPEED)
+        if keys[pygame.K_UP]:
+            self.rect.y = max(44, self.rect.y - PLAYER_SPEED)
+        if keys[pygame.K_DOWN]:
+            self.rect.y = min(HEIGHT - self.rect.height, self.rect.y + PLAYER_SPEED)
         pass
 
     def shoot(self):
