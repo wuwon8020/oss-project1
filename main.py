@@ -82,6 +82,9 @@ class Game:
                         bullet = self.player.shoot()
                         self.bullets.add(bullet)
                         self.all_sprites.add(bullet)
+                elif event.key == pygame.K_p:
+                    if not self.game_over:
+                        self.player.power_up()
                 # TODO(F5): 게임 오버 상태에서 R 키를 누르면 self.reset() 으로 새 판을 시작할 것.
                 elif event.key == pygame.K_r:
                     if self.game_over:
@@ -158,6 +161,7 @@ class Game:
         self.draw_text(f"LIVES: {self.lives}", self.font, WHITE, topright=(WIDTH - 10, 10))
         # TODO(F3): 화면 왼쪽 위에 현재 점수를 "SCORE: 120" 형태로 표시할 것.
         self.draw_text( f"SCORE: {self.score}", self.font, WHITE, topleft=(10, 10))
+        self.draw_text(f"POWER: {self.player.power_level}", self.font, YELLOW, topleft=(WIDTH/2, 10))
         
         if self.game_over:
             self.draw_game_over()

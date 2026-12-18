@@ -59,6 +59,13 @@ class Player(pygame.sprite.Sprite):
         super().__init__()
         self.image = load_frame(*PLAYER_FRAME)
         self.rect = self.image.get_rect(midbottom=(WIDTH // 2, HEIGHT - 10))
+        self.power_level = 1
+        self.max_power_level = 3
+
+    def power_up(self):
+        """파워업 단계를 1 올린다 (최대 단계 제한)"""
+        if self.power_level < self.max_power_level:
+            self.power_level += 1
 
     def update(self, keys):
         """매 프레임 한 번 불린다. keys 는 pygame.key.get_pressed() 의 결과."""
@@ -86,7 +93,15 @@ class Player(pygame.sprite.Sprite):
         """플레이어 위쪽 가운데에서 출발하는 총알 하나를 만들어 돌려준다."""
         # TODO(F2): Bullet(x, y) 를 작성할 것.
         #           x 는 플레이어의 가로 가운데, y 는 플레이어의 위쪽 끝이므로 참고.
-        return Bullet(self.rect.centerx, self.rect.top)
+        """파워업 단계에 따라 1~3발의 총알 리스트를 돌려준다."""
+        cx = self.rect.centerx
+        top = self.rect.top
+        if self.power_level == 1:
+            return [Bullet(cx, top)]
+        elif self.power_level == 2:
+            return [Bullet(cx - 10, top), Bullet(cx + 10, top)]
+        else:
+            return [Bullet(cx - 16, top), Bullet(cx, top), Bullet(cx + 16, top)]
 
 
 class Bullet(pygame.sprite.Sprite):
