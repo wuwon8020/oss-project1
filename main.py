@@ -161,7 +161,7 @@ class Game:
         self.draw_text(f"LIVES: {self.lives}", self.font, WHITE, topright=(WIDTH - 10, 10))
         # TODO(F3): 화면 왼쪽 위에 현재 점수를 "SCORE: 120" 형태로 표시할 것.
         self.draw_text( f"SCORE: {self.score}", self.font, WHITE, topleft=(10, 10))
-        self.draw_text(f"POWER: {self.player.power_level}", self.font, YELLOW, topleft=(10, 40))
+        self.draw_text(f"POWER: {self.player.power_level}", self.font, YELLOW, topleft=(WIDTH/2, 10))
         
         if self.game_over:
             self.draw_game_over()
