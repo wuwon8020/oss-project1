@@ -1,6 +1,7 @@
 """게임에 나오는 것들 — Background(배경), Player(플레이어), Bullet(총알), Enemy(적)."""
 import os
 import random
+import math
 
 import pygame
 
@@ -64,11 +65,22 @@ class Player(pygame.sprite.Sprite):
         # TODO(F1): 왼쪽 방향키(keys[pygame.K_LEFT])를 누르고 있으면 PLAYER_SPEED 만큼 왼쪽으로,
         #           오른쪽 방향키(keys[pygame.K_RIGHT])면 오른쪽으로 움직이게 할 것.
         #           플레이어가 화면 왼쪽·오른쪽 끝 밖으로 나가지 않도록 위치를 제한.
-        if keys[pygame.K_LEFT]:
-            self.rect.x = max(0, self.rect.x - PLAYER_SPEED)
-        if keys[pygame.K_RIGHT]:
-            self.rect.x = min(WIDTH - self.rect.width, self.rect.x + PLAYER_SPEED)
-        pass
+        dx = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
+        dy = int(keys[pygame.K_DOWN]) - int(keys[pygame.K_UP])
+
+        if dx != 0 and dy != 0:
+            scale = math.sqrt(2) / 2
+            vx = dx * PLAYER_SPEED * scale
+            vy = dy * PLAYER_SPEED * scale
+        else:
+            vx = dx * PLAYER_SPEED
+            vy = dy * PLAYER_SPEED
+
+        self.rect.x += round(vx)
+        self.rect.y += round(vy)
+
+        self.rect.x = max(0, min(WIDTH - self.rect.width, self.rect.x))
+        self.rect.y = max(44, min(HEIGHT - self.rect.height, self.rect.y))
 
     def shoot(self):
         """플레이어 위쪽 가운데에서 출발하는 총알 하나를 만들어 돌려준다."""
